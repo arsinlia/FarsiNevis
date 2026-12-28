@@ -56,10 +56,8 @@ class MainActivity:Activity(){
   colors.forEach{(label,value)->colorRow.addView(Button(this).apply{text=label;isAllCaps=false;textSize=13f;setTextColor(-1);background=rounded(colorFor(value),dp(12));setOnClickListener{getPreferences(0).edit().putString("accent",value).apply();showSettings()}},LinearLayout.LayoutParams(0,dp(46),1f).apply{marginEnd=dp(5)})};root.addView(colorRow)
   root.addView(TextView(this).apply{text="اندازه نوشته‌ها";textSize=15f;setTextColor(primaryText());setPadding(0,dp(18),0,dp(4))})
   root.addView(SeekBar(this).apply{max=8;progress=(textSizePref().toInt()-14).coerceIn(0,8);setOnSeekBarChangeListener(object:SeekBar.OnSeekBarChangeListener{override fun onProgressChanged(s:SeekBar?,v:Int,u:Boolean){if(u)getPreferences(0).edit().putInt("text_size",14+v).apply()};override fun onStartTrackingTouch(s:SeekBar?){};override fun onStopTrackingTouch(s:SeekBar?){showSettings()}})})
-  root.addView(sectionTitle("تنظیمات گفتار"));root.addView(TextView(this).apply{text="زبان تشخیص: فارسی
-پردازش گفتار پس از دریافت مدل، روی خود گوشی انجام می‌شود.";textSize=14f;setTextColor(secondaryText());setPadding(dp(12),dp(12),dp(12),dp(12));background=rounded(surfaceColor(),dp(12))})
-  root.addView(sectionTitle("اطلاعات برنامه"));root.addView(TextView(this).apply{text="فارسی‌نویس
-نسخه ۰٫۲٫۰";textSize=14f;setTextColor(primaryText());setPadding(dp(12),dp(12),dp(12),dp(12))})
+  root.addView(sectionTitle("تنظیمات گفتار"));root.addView(TextView(this).apply{text="زبان تشخیص: فارسی\nپردازش گفتار پس از دریافت مدل، روی خود گوشی انجام می‌شود.";textSize=14f;setTextColor(secondaryText());setPadding(dp(12),dp(12),dp(12),dp(12));background=rounded(surfaceColor(),dp(12))})
+  root.addView(sectionTitle("اطلاعات برنامه"));root.addView(TextView(this).apply{text="فارسی‌نویس\nنسخه ۰٫۲٫۰";textSize=14f;setTextColor(primaryText());setPadding(dp(12),dp(12),dp(12),dp(12))})
   setContentView(ScrollView(this).apply{addView(root)})
  }
  private fun restoreHistoryFromClipboard(){val c=getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager;val t=c.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty();if(t.isBlank()){toast("متنی در کلیپ‌بورد وجود ندارد");return};getPreferences(0).edit().putString("history",t.take(12000)).apply();result.setText(t);status.text="تاریخچه بازیابی شد";toast("تاریخچه بازیابی شد")}
